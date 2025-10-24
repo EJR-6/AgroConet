@@ -1,0 +1,639 @@
+/* Estilos Generales - styles.c */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background: #fff;
+}
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+
+.hero {
+    position: relative;
+    height: 120px; /* altura un poco menor */
+    overflow: hidden;
+    display: block;
+    text-align: center;
+    color: white;
+    background: transparent;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 120px; /* igual que el contenedor */
+    object-fit: cover;
+    transform: translateY(-35%); /* ajusta verticalmente si es necesario */
+    z-index: 0;
+    pointer-events: none; /* Evita clics sobre el video */
+  -webkit-playsinline: true;
+  playsinline: true;
+}
+
+
+video::-webkit-media-controls {
+  display: none !important; /* Oculta los controles en iOS Safari */
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;                 /* centra verticalmente igual que el video */
+    left: 0;
+    width: 100%;
+    height: 120px;            /* misma altura que el video */
+    transform: translateY(-35%); /* mismo ajuste que el video */
+    background: rgba(0,0,0,0.5);
+    z-index: 1;
+}
+.hero-content {
+    margin-top: -250px;      /* 👈 este es el espacio superior */
+    z-index: 2;
+    display: flex;          /* activa flexbox */
+    flex-direction: column; /* apila los elementos verticalmente */
+    justify-content: center; /* centra verticalmente */
+    align-items: center;     /* centra horizontalmente */
+    height: 50%;            /* ocupa toda la altura del hero */
+    text-align: center;      /* asegura que los textos estén centrados */
+}
+
+.valores {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+    background: #f9f9f9;
+}
+.valor {
+    text-align: center;
+}
+.paquete {
+    padding: 40px;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+.formulario {
+    padding: 40px;
+    background: #f1f1f1;
+}
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: auto;
+}
+.formulario input, .formulario button {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+.testimonios {
+    padding: 40px;
+    text-align: center;
+}
+.carrusel {
+    position: relative;
+    overflow: hidden;
+}
+.testimonio {
+    display: none;
+}
+.testimonio.activo {
+    display: block;
+    font-style: italic;
+}
+
+.hero-logo {
+  position: absolute;
+  top: 20px;     /* distancia desde arriba */
+  left: 20px;    /* distancia desde la izquierda */
+  text-align: left;
+  z-index: 3;    /* asegura que quede encima del video */
+}
+
+.logo-expertos {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.logo-cartagena {
+  font-size: 16px;
+  margin: 0;
+}
+
+
+/* Ajuste responsive si quieres reducir más en pantallas pequeñas */
+@media (max-width: 768px) {
+    .hero {
+        height: 220px;
+    }
+    .logo-expertos {
+        font-size: 28px;
+    }
+    .logo-cartagena {
+        font-size: 16px;
+    }
+}
+
+
+
+.hero-cta {
+        margin-top: 0px;      /* baja el bloque completo */
+        margin-bottom: 0px;   /* deja espacio antes de los testimonios */
+        text-align: center;    /* centra el botón y el texto */
+}
+
+
+    .cta-btn{
+       
+       background-color: #25D366;           /* verde WhatsApp */
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block; /* 👈 así respeta el margin */
+            margin-top: 50px;      /* 👈 este es el espacio superior */
+    }
+
+
+
+/* Efecto hover */
+ .cta-btn:hover {
+  background-color: #20c15a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+}
+
+/* Efecto clic */
+.cta-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Botón de WhatsApp - versión mejorada */
+.whatsapp-card-btn {
+  display: inline-block;
+  background-color: #25D366;           /* verde WhatsApp */
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 4px;
+  padding: 7px 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  margin-top: 14px;     /* espacio arriba del botón */
+  margin-bottom: -100px;  /* espacio debajo del botón */
+  margin-left: 0px;    /* lo alinea con el texto */
+  width: fit-content;   /* evita que se alargue */
+}
+
+/* Efecto hover */
+.whatsapp-card-btn:hover {
+  background-color: #20c15a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+}
+
+/* Efecto clic */
+.whatsapp-card-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* siempre 6 columnas iguales */
+  gap: 20px;
+  width: 100%;          /* ocupa todo el ancho disponible */
+  margin: 0 auto;
+  padding: 20px;        /* pequeño padding para que no queden pegadas a los bordes */
+  box-sizing: border-box;
+}
+
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Imagen cuadrada */
+.card-img-container,
+.carousel-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3.3 / 3;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: #f0f0f0;
+}
+
+.card-img-container img,
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Carrusel interno */
+.carousel-slide {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  min-width: 100%;
+}
+
+/* Barra superior */
+.card-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background:rgba(255, 255, 255, 0.6); /* más transparente */
+  color: #333;
+  padding: 4px 10px;
+  font-size: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* Botones carrusel */
+.carousel-container button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;                  /* mismo ancho y alto */
+  height: 25px;
+  background: rgba(255, 255, 255, 0.3); /* más transparente */
+  border: none;
+  font-size: 1.2rem;             /* ajusta tamaño de la flecha */
+  cursor: pointer;
+  border-radius: 50%;            /* hace el círculo perfecto */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.carousel-container button:hover {
+  background: rgba(255, 255, 255, 0.7); /* más visible en hover */
+}
+
+.carousel-container .prev { left: 10px; }
+.carousel-container .next { right: 10px; }
+
+/* Contenido */
+.card-content {
+  padding: 10px 12px;
+  text-align: left;
+}
+.card-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+.card-content p {
+  font-size: 0.85rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .card-container {
+    grid-template-columns: repeat(4, 1fr); /* 4 en pantallas grandes */
+  }
+}
+
+@media (max-width: 1024px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr); /* 3 en pantallas medianas */
+  }
+}
+
+@media (max-width: 768px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 en tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container {
+    grid-template-columns: 1fr; /* 1 tarjeta en móviles */
+  }
+}
+
+
+ /* style.css */
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        h1, h2 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /*background: rgba(0,0,0,0.1);*/
+            z-index: 0;
+        }
+
+       
+
+        .value-prop {
+            display: flex;
+            justify-content: space-around;
+            padding: 2rem;
+            background: #ededed;
+            margin-top: -301px;  /* súbelo más cerca del video */
+            padding-top: 10px;  /* deja un poquito de aire */
+        }
+
+        .icon-box {
+            text-align: center;
+        }
+
+        .package {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .pay-btn {
+           background-color: #25D366;           /* verde WhatsApp */
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .secure-text {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #555;
+        }
+
+        .contact {
+            padding: 2rem;
+            background: #f9f9f9;
+        }
+
+        .contact form {
+            display: grid;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .contact input, .contact button {
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .contact button {
+            background: #0077b6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        .category {
+            margin-top: 40px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            margin-left: 20px;  /* o 40px si quieres igual que las categorías */
+        }
+
+       
+       
+
+        .space{
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* =====================
+        SECCIÓN TESTIMONIOS
+        ===================== */
+        .testimonials {
+        max-width: 650px;   /* un poquito más compacto */
+        margin: 40px auto;
+        font-family: Arial, sans-serif;
+        color: #333;
+        padding: 0 10px;    /* margen lateral interno para respiro */
+        }
+
+        
+        /* Cada tarjeta */
+        .testimonio-card {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        }
+
+        /* Foto */
+        .testimonio-foto {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+        }
+
+        /* Info */
+        .testimonio-info {
+        flex: 1;
+        }
+
+        /* Nombre */
+        .testimonio-info .nombre {
+        margin: 0;
+        font-size: 15px;
+        font-weight: bold;
+        line-height: 1.2;
+        text-align: left;
+        }
+
+        /* Ubicación debajo */
+        .testimonio-info .ubicacion {
+        margin: 2px 0 8px;
+        font-size: 13px;
+        color: #777;
+        text-align: left;
+        line-height: 1.2;
+        }
+
+        /* Comentario más agrupado */
+        .testimonio-info .comentario {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #555;
+        text-align: left;
+        max-width: 95%; /* que no se extienda tanto */
+        }
+
+        /* Estrellas al final del comentario */
+        .estrellas {
+        display: block;
+        margin-top: 6px;
+        color: #f5a623; /* dorado */
+        font-size: 13px;
+        }
+
+
+
+        
+        
+
+
+
+
+ .cta-reserva {
+    margin-top: 0px;      /* baja el bloque completo */
+    margin-bottom: 60px;   /* deja espacio antes de los testimonios */
+    text-align: center;    /* centra el botón y el texto */
+}
+
+.boton-cta{
+       background-color: #25D366;           /* verde WhatsApp */
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block; /* 👈 así respeta el margin */
+            margin-top: 30px;      /* 👈 este es el espacio superior */
+    }
+
+/* Efecto hover */
+.boton-cta:hover {
+  background-color: #20c15a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+}
+
+/* Efecto clic */
+.boton-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.secure-text {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+  
+
+
